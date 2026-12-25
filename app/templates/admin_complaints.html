@@ -6,7 +6,7 @@
 <div class="table-wrap">
   <table>
     <thead>
-      <tr><th>No.</th><th>Student</th><th>Room</th><th>Issue</th><th>Description</th><th>Priority</th><th>Status</th><th>Action</th></tr>
+            <tr><th>No.</th><th>Student</th><th>Room</th><th>Issue</th><th>Description</th><th>Priority</th><th>Status</th><th>Date</th><th>Action</th></tr>
     </thead>
     <tbody>
       {% for item in complaints %}
@@ -19,6 +19,7 @@
         <td class="description">{{ item.description }}</td>
         <td>{{ item.priority }}</td>
         <td><span class="status {{ item.status|lower|replace(' ', '-') }}">{{ item.status }}</span></td>
+        <td class="date">{{ item.created_at[:10] }}</td>
         <td>
           {% if next %}
           <form method="post" action="{{ url_for('admin.update_status', complaint_id=item.id) }}">
