@@ -3,8 +3,7 @@
 A web application where hostel students report maintenance problems and the
 hostel admin tracks each one until it is resolved.
 
-Cloud Computing group project: automated deployment using DevOps and
-Microsoft Azure.
+Cloud Computing group project by Abbas, Ariyan and Omar: automated deployment using DevOps and Microsoft Azure.
 
 ## Features
 
