@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<h1>Dashboard</h1>
+<p>{{ 'All hostel complaints' if g.user.role == 'admin' else 'Your complaints' }}: {{ total }} in total</p>
+
+<h2>By status</h2>
+<dl class="counts">
+  {% for status, count in by_status.items() %}
+  <div class="{{ status|lower|replace(' ', '-') }}"><dt>{{ status }}</dt><dd>{{ count }}</dd></div>
+  {% endfor %}
+</dl>
+
+<h2>By category</h2>
+<dl class="counts">
+  {% for category, count in by_category.items() %}
+  <div><dt>{{ category }}</dt><dd>{{ count }}</dd></div>
+  {% endfor %}
+</dl>
+{% endblock %}

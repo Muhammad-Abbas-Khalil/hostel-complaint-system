@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{% endblock %} | Hostel Complaints</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header>
+    <div class="bar">
+      <a class="brand" href="{{ url_for('dashboard.index') }}">Hostel Complaints</a>
+      {% if g.user %}
+      <nav>
+        <a href="{{ url_for('dashboard.index') }}">Dashboard</a>
+        {% if g.user.role == 'admin' %}
+        <a href="{{ url_for('admin.all_complaints') }}">All complaints</a>
+        {% else %}
+        <a href="{{ url_for('complaints.my_complaints') }}">My complaints</a>
+        <a href="{{ url_for('complaints.new_complaint') }}">New complaint</a>
+        {% endif %}
+        <form method="post" action="{{ url_for('auth.logout') }}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button class="link">Log out</button>
+        </form>
+      </nav>
+      {% endif %}
+    </div>
+  </header>
+  <main>
+    {% for category, message in get_flashed_messages(with_categories=true) %}
+    <p class="message {{ category }}" role="status">{{ message }}</p>
+    {% endfor %}
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

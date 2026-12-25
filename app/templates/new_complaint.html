@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}New complaint{% endblock %}
+{% block content %}
+<section class="narrow">
+  <h1>New complaint</h1>
+  <form method="post" class="stack">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label>Room number
+      <input name="room_number" maxlength="20" value="{{ request.form.get('room_number', '') }}" required>
+    </label>
+    <label>Issue type
+      <select name="category" required>
+        <option value="">Choose one</option>
+        {% for category in CATEGORIES %}
+        <option {% if request.form.get('category') == category %}selected{% endif %}>{{ category }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label>Priority
+      <select name="priority" required>
+        {% for priority in PRIORITIES %}
+        <option {% if request.form.get('priority', 'Medium') == priority %}selected{% endif %}>{{ priority }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label>Description
+      <textarea name="description" rows="5" maxlength="1000" required>{{ request.form.get('description', '') }}</textarea>
+    </label>
+    <button>Submit complaint</button>
+  </form>
+</section>
+{% endblock %}

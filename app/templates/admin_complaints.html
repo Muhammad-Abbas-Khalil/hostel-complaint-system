@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}All complaints{% endblock %}
+{% block content %}
+<h1>All complaints</h1>
+{% if complaints %}
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr><th>No.</th><th>Student</th><th>Room</th><th>Issue</th><th>Description</th><th>Priority</th><th>Status</th><th>Action</th></tr>
+    </thead>
+    <tbody>
+      {% for item in complaints %}
+      {% set next = next_status.get(item.status) %}
+      <tr>
+        <td>{{ item.id }}</td>
+        <td>{{ item.student_name }}</td>
+        <td>{{ item.room_number }}</td>
+        <td>{{ item.category }}</td>
+        <td class="description">{{ item.description }}</td>
+        <td>{{ item.priority }}</td>
+        <td><span class="status {{ item.status|lower|replace(' ', '-') }}">{{ item.status }}</span></td>
+        <td>
+          {% if next %}
+          <form method="post" action="{{ url_for('admin.update_status', complaint_id=item.id) }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <input type="hidden" name="status" value="{{ next }}">
+            <button class="small">{{ 'Start work' if next == 'In Progress' else 'Mark resolved' }}</button>
+          </form>
+          {% else %}
+          Done
+          {% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}
+<p>No complaints have been submitted yet.</p>
+{% endif %}
+{% endblock %}
