@@ -1,6 +1,6 @@
 """Fixed values used across the app."""
 
-CATEGORIES = ["Electricity", "Water", "Internet", "Furniture"]
+CATEGORIES = ["Electricity", "Water", "Internet", "Furniture", "Cleaning"]
 PRIORITIES = ["Low", "Medium", "High"]
 STATUSES = ["Pending", "In Progress", "Resolved"]
 

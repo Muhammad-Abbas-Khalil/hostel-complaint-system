@@ -14,6 +14,7 @@ def test_counts_by_status_and_category():
         "Water": 2,
         "Internet": 1,
         "Furniture": 0,
+        "Cleaning": 0,
     }
 
 
