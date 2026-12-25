@@ -24,3 +24,9 @@ def test_student_sees_only_own_complaints(make_student):
     make_student("ali").submit_complaint(description="Broken chair of Ali")
     page = make_student("sara").get("/complaints/")
     assert b"Broken chair of Ali" not in page.data
+
+
+def test_short_description_is_rejected(student, complaints):
+    page = student.submit_complaint(description="Broken")
+    assert b"at least 10 characters" in page.data
+    assert complaints() == []

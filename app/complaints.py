@@ -18,6 +18,8 @@ def validate_complaint(form):
         return "Choose a priority from the list."
     if not form.get("description", "").strip():
         return "Describe the problem."
+    if len(form["description"].strip()) < 10:
+        return "Write at least 10 characters in the description."
     return None
 
 
