@@ -83,7 +83,6 @@ run.py             starts the app locally
 
 | Name | GitHub username | Contribution |
 |---|---|---|
-| | | |
-| | | |
-| | | |
-| | | |
+| Muhammad Abbas Khalil | Muhammad-Abbas-Khalil | Project setup, admin date column, merge conflict, merging pull requests |
+| Muhammad Ariyan | Muhammad-Ariyan | Cleaning category and dashboard test |
+| Omar Khan | omar7khan | Minimum description length and its test |
