@@ -26,3 +26,9 @@ def test_student_cannot_use_admin_pages(student, complaints):
     response = student.post("/admin/complaints/1/status", status="In Progress")
     assert response.status_code == 403
     assert complaints()[0]["status"] == "Pending"
+
+
+def test_admin_sees_submission_date(student, admin, complaints):
+    student.submit_complaint()
+    date = complaints()[0]["created_at"][:10]
+    assert date.encode() in admin.get("/admin/complaints").data
