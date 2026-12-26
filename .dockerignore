@@ -8,3 +8,7 @@ tests/
 .pytest_cache/
 **/__pycache__/
 README.md
+.venv/
+.github/
+jenkins/
+Jenkinsfile
