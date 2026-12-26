@@ -77,7 +77,7 @@ tests/             automated tests
 run.py             starts the app locally
 ```
 
-`/health` returns `{"status": "ok"}` when the app is running.
+`/health` returns the app's status and version. The pipelines use it to verify a deployment.
 
 ## Team
 
