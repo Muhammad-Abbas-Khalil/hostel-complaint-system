@@ -86,6 +86,9 @@ button.small { padding: 6px 10px; font-size: 0.875rem; white-space: nowrap; }
 .counts .in-progress dd { color: var(--progress); }
 .counts .resolved dd { color: var(--resolved); }
 
+.filter { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+.filter select { width: auto; }
+
 .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 6px; background: #fff; }
 table { width: 100%; border-collapse: collapse; }
 th, td { padding: 10px 12px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
