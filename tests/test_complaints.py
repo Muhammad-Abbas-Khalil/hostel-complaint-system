@@ -3,7 +3,7 @@ import pytest
 
 def test_new_complaint_starts_as_pending(student, complaints):
     student.submit_complaint()
-    assert complaints()[0]["status"] == "Resolved"
+    assert complaints()[0]["status"] == "Pending"
 
 
 @pytest.mark.parametrize(
