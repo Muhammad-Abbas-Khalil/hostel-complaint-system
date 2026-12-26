@@ -2,6 +2,16 @@
 {% block title %}All complaints{% endblock %}
 {% block content %}
 <h1>All complaints</h1>
+<form method="get" class="filter">
+  <label for="category">Category</label>
+  <select id="category" name="category">
+    <option value="">All</option>
+    {% for category in CATEGORIES %}
+    <option {% if category == selected %}selected{% endif %}>{{ category }}</option>
+    {% endfor %}
+  </select>
+  <button class="small">Filter</button>
+</form>
 {% if complaints %}
 <div class="table-wrap">
   <table>
@@ -37,6 +47,6 @@
   </table>
 </div>
 {% else %}
-<p>No complaints have been submitted yet.</p>
+<p>No complaints to show.</p>
 {% endif %}
 {% endblock %}

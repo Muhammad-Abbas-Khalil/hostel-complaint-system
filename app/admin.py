@@ -2,7 +2,7 @@
 from flask import Blueprint, abort, flash, redirect, render_template, request, url_for
 
 from .auth import role_required
-from .constants import NEXT_STATUS
+from .constants import CATEGORIES, NEXT_STATUS
 from .db import get_db
 
 bp = Blueprint("admin", __name__, url_prefix="/admin")
@@ -11,17 +11,26 @@ bp = Blueprint("admin", __name__, url_prefix="/admin")
 @bp.get("/complaints")
 @role_required("admin")
 def all_complaints():
+    # An unknown category is ignored, so the page shows everything.
+    category = request.args.get("category", "")
+    if category not in CATEGORIES:
+        category = ""
     rows = (
         get_db()
         .execute(
             """SELECT complaints.*, users.full_name AS student_name
                FROM complaints JOIN users ON users.id = complaints.student_id
-               ORDER BY complaints.id DESC"""
+               WHERE ? = '' OR complaints.category = ?
+               ORDER BY complaints.id DESC""",
+            (category, category),
         )
         .fetchall()
     )
     return render_template(
-        "admin_complaints.html", complaints=rows, next_status=NEXT_STATUS
+        "admin_complaints.html",
+        complaints=rows,
+        next_status=NEXT_STATUS,
+        selected=category,
     )
 
 

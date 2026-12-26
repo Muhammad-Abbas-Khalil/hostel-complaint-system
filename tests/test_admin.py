@@ -32,3 +32,11 @@ def test_admin_sees_submission_date(student, admin, complaints):
     student.submit_complaint()
     date = complaints()[0]["created_at"][:10]
     assert date.encode() in admin.get("/admin/complaints").data
+
+
+def test_admin_can_filter_by_category(student, admin):
+    student.submit_complaint(category="Water", description="Tap is leaking")
+    student.submit_complaint(category="Internet", description="Wi-Fi is down")
+    page = admin.get("/admin/complaints?category=Water")
+    assert b"Tap is leaking" in page.data
+    assert b"Wi-Fi is down" not in page.data
