@@ -55,6 +55,7 @@ def create_app(test_config=None):
     def template_values():
         return {
             "csrf_token": csrf_token,
+            "app_version": os.environ.get("APP_VERSION", "local"),
             "CATEGORIES": CATEGORIES,
             "PRIORITIES": PRIORITIES,
             "STATUSES": STATUSES,
