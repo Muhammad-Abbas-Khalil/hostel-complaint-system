@@ -69,7 +69,7 @@ def create_app(test_config=None):
     def health():
         """Used by the pipelines to check that the app is running."""
         db.get_db().execute("SELECT 1")
-        return {"status": "ok"}
+        return {"status": "ok", "version": os.environ.get("APP_VERSION", "local")}
 
     @app.errorhandler(400)
     @app.errorhandler(403)

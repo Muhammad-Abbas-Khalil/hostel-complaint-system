@@ -19,6 +19,10 @@ RUN useradd --create-home appuser && mkdir /data && chown appuser /data
 ENV DATABASE_PATH=/data/hostel.db
 USER appuser
 
+# The pipeline sets this, so /health shows which version is live
+ARG APP_VERSION=local
+ENV APP_VERSION=$APP_VERSION
+
 EXPOSE 8000
 
 # Gunicorn is a production web server for Python apps

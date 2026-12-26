@@ -1,0 +1,85 @@
+name: Deploy to Azure
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Only one deployment at a time
+concurrency:
+  group: azure-deploy
+  cancel-in-progress: false
+
+env:
+  IMAGE: abbaskhalil10/hostel-complaint-system
+  TAG: gha-${{ github.run_number }}
+  APP_NAME: hostel-complaints-abbas
+  RESOURCE_GROUP: hostel-rg
+  APP_URL: https://hostel-complaints-abbas-gmesh2gqbcathxh8.koreacentral-01.azurewebsites.net
+
+jobs:
+  test:
+    name: Test
+    uses: ./.github/workflows/ci.yml
+
+  publish:
+    name: Build and publish image
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get the source code
+        uses: actions/checkout@v6
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v4
+      - name: Log in to Docker Hub
+        uses: docker/login-action@v4
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+      - name: Build and push the image
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          platforms: linux/amd64
+          push: true
+          build-args: APP_VERSION=${{ env.TAG }}
+          tags: |
+            ${{ env.IMAGE }}:${{ env.TAG }}
+            ${{ env.IMAGE }}:latest
+
+  deploy:
+    name: Deploy and verify
+    needs: publish
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write # needed for the password-free Azure login
+    steps:
+      - name: Log in to Azure with OIDC
+        uses: azure/login@v3
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+      - name: Deploy the new image
+        run: |
+          az webapp sitecontainers update \
+            --name "$APP_NAME" --resource-group "$RESOURCE_GROUP" \
+            --container-name main --image "index.docker.io/$IMAGE:$TAG" --output none
+          az webapp restart --name "$APP_NAME" --resource-group "$RESOURCE_GROUP"
+      - name: Verify the new version is live
+        run: |
+          for attempt in $(seq 1 40); do
+            reply=$(curl -s --max-time 20 "$APP_URL/health" || true)
+            if echo "$reply" | grep -q "\"$TAG\""; then
+              echo "Version $TAG is live at $APP_URL"
+              exit 0
+            fi
+            echo "Attempt $attempt: not ready yet"
+            sleep 15
+          done
+          echo "Version $TAG did not start in time"
+          exit 1
